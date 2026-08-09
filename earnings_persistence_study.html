@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이익 지속성 기업 투자 전략 - 스터디 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #fcfbf7; color: #334155; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 350px; max-height: 450px; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .tab-active { border-bottom: 3px solid #64748b; color: #1e293b; font-weight: 700; }
+        .check-item:hover { transform: translateX(5px); transition: all 0.2s; }
+    </style>
+</head>
+<body class="antialiased">
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <span class="text-xl font-bold text-slate-800">Profit Persistence Study</span>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#intro" class="hover:text-slate-500">핵심철학</a>
+                <a href="#theory" class="hover:text-slate-500">이론</a>
+                <a href="#cases" class="hover:text-slate-500">핵심기업</a>
+                <a href="#diagnosis" class="hover:text-slate-500">진단프레임워크</a>
+                <a href="#ai-analyzer" class="text-indigo-600 font-bold hover:text-indigo-800 flex items-center gap-1">
+                    <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    AI 가시성 진단기
+                </a>
+                <a href="#action" class="hover:text-slate-500">스터디발제</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="intro" class="py-20 px-4 max-w-5xl mx-auto text-center">
+        <div class="inline-block px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full mb-4 uppercase tracking-widest">Investment Philosophy</div>
+        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">이익 증가율의 환상을 넘어<br><span class="text-slate-500">이익의 지속성과 가시성</span>에 집중하라</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            단기 성장률이 꺾이는 순간 시장은 공포에 빠지지만, 비즈니스의 본질적 해자가 이익의 총량을 계속 키우고 있다면 그곳에 진정한 기회가 있습니다.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-24 space-y-24">
+        
+        <section id="theory" class="space-y-12">
+            <div class="bg-slate-800 text-white p-8 md:p-12 rounded-3xl shadow-xl">
+                <h2 class="text-2xl font-bold mb-6">1. 왜 '증가율'이 아니라 '총액'인가?</h2>
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="space-y-4">
+                        <p class="text-slate-300 leading-relaxed">
+                            기업 가치 평가의 본질인 DCF와 RIM 수식 어디에도 '단기 증가율'은 직접적인 변수가 아닙니다. 핵심은 <strong>미래에 벌어들일 모든 이익의 절대적 총합</strong>입니다.
+                        </p>
+                        <div class="bg-white/10 p-4 rounded-xl font-mono text-sm">
+                            V₀ = Σ [ Eₜ - r · Bₜ₋₁ ] / (1+r)ᵗ
+                        </div>
+                        <p class="text-slate-400 text-sm italic">
+                            *성장률이 낮아도 수십 년간 높은 가시성으로 유지되는 이익은 내재가치를 비약적으로 상승시킵니다.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 mb-1">High Persistence</div>
+                            <div class="text-2xl font-bold">β₁ → 1</div>
+                            <p class="text-xs text-slate-500 mt-2">구독, 소모품, 장기수주, 지속투여 약물</p>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                            <div class="text-xs text-slate-400 mb-1">Market P/E</div>
+                            <div class="text-2xl font-bold">Re-rating</div>
+                            <p class="text-xs text-slate-500 mt-2">가시성 확보 시 할인율(r) 하락</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-center">사례 분석: 애플의 성장률 둔화와 주가 (2010-2024)</h3>
+                <p class="text-slate-600 text-center max-w-3xl mx-auto text-sm">
+                    2013년 애플은 이익 역성장(-11%)을 기록하며 주가가 반토막 났습니다. 하지만 이익의 '지속성'을 믿은 투자자는 그 후 13년간 30배의 수익을 누렸습니다.
+                </p>
+                <div class="chart-container glass-card p-4 rounded-2xl">
+                    <canvas id="appleChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="cases" class="space-y-12">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-bold">2. 이익 가시성을 입증하는 4대 산업군</h2>
+                <p class="text-slate-600">각 산업의 핵심 가시성 지표(Key Metrics)를 클릭하여 확인해보세요.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-8 border-b border-slate-200">
+                <button onclick="showSector('tech')" id="btn-tech" class="pb-3 px-4 text-sm font-semibold transition-all tab-active">빅테크/SaaS</button>
+                <button onclick="showSector('infra')" id="btn-infra" class="pb-3 px-4 text-sm font-semibold transition-all text-slate-400 hover:text-slate-600">전력 인프라</button>
+                <button onclick="showSector('bio')" id="btn-bio" class="pb-3 px-4 text-sm font-semibold transition-all text-slate-400 hover:text-slate-600">비만/만성질환</button>
+                <button onclick="showSector('retail')" id="btn-retail" class="pb-3 px-4 text-sm font-semibold transition-all text-slate-400 hover:text-slate-600">구독형 리테일</button>
+            </div>
+
+            <div id="sector-content" class="grid md:grid-cols-2 gap-8 items-start">
+                <!-- Content injected by JS -->
+            </div>
+        </section>
+
+        <section id="diagnosis" class="space-y-12">
+            <div class="bg-stone-50 rounded-3xl p-8 md:p-12 border border-stone-200">
+                <h2 class="text-2xl font-bold mb-8 flex items-center">
+                    <span class="w-10 h-10 bg-slate-800 text-white rounded-full flex items-center justify-center mr-4 text-lg">3</span>
+                    주가 -40% 급락 시 진단 프레임워크
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-slate-700">1단계: 가시성 지표</h4>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>수주잔고 및 LTA 유지</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>NRR/재신청률 견조</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>처방 유지 데이터 확인</li>
+                        </ul>
+                        <div class="pt-2 text-xs font-bold text-blue-600">이탈 없으면 '매크로 노이즈'</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-slate-700">2단계: 해자 진단</h4>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>시장 점유율(MS) 유지</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>대체재 등장 여부</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>판가(P) 전가 능력</li>
+                        </ul>
+                        <div class="pt-2 text-xs font-bold text-blue-600">P가 유지되면 '강력 매수'</div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl space-y-4">
+                        <h4 class="font-bold text-slate-700">3단계: 현금흐름</h4>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>영업현금(CFO) 증가</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>CapEx 피크아웃 확인</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✔</span>운전자본의 건전성</li>
+                        </ul>
+                        <div class="pt-2 text-xs font-bold text-blue-600">FCF 개선 시 '밸류에이션 점프'</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                <h3 class="text-xl font-bold text-center">FCF 턴어라운드 포착 모델</h3>
+                <div class="chart-container glass-card p-4 rounded-2xl">
+                    <canvas id="fcfChart"></canvas>
+                </div>
+                <p class="text-sm text-slate-500 text-center italic">
+                    대규모 투자가 끝나고 CFO가 CapEx를 상회하는 교차점(Golden Cross)이 가장 강력한 리레이팅 구간입니다.
+                </p>
+            </div>
+        </section>
+
+        <section id="ai-analyzer" class="space-y-10 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 md:p-12 shadow-2xl border border-indigo-500/20">
+            <div class="text-center space-y-4 max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold rounded-full uppercase tracking-widest">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
+                    Gemini AI Powered Investment Assistant
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white">AI 기업 이익 가시성 진단 & 스터디 코치</h2>
+                <p class="text-slate-300 text-sm md:text-base">
+                    실시간 구글 검색 Grounding과 Gemini 3.1 LLM을 활용하여 관심 기업의 <strong>이익 지속성·가시성</strong>을 종합 진단하고 스터디 모임용 발제문을 자동 생성합니다.
+                </p>
+            </div>
+
+            <!-- Tool Selection Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 border-b border-slate-700/80 pb-4">
+                <button onclick="switchAiTab('stock-analyzer')" id="ai-tab-stock-analyzer" class="px-5 py-2.5 text-sm font-bold rounded-xl transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-500/30">
+                    🔍 AI 기업 가시성 진단기
+                </button>
+                <button onclick="switchAiTab('discussion-gen')" id="ai-tab-discussion-gen" class="px-5 py-2.5 text-sm font-bold rounded-xl transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700">
+                    📝 스터디 발제문 생성기
+                </button>
+                <button onclick="switchAiTab('coach-qa')" id="ai-tab-coach-qa" class="px-5 py-2.5 text-sm font-bold rounded-xl transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700">
+                    💬 이익 지속성 Q&A 코치
+                </button>
+            </div>
+
+            <!-- Tab 1: AI Stock Visibility Analyzer -->
+            <div id="ai-panel-stock-analyzer" class="space-y-6">
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/60 max-w-3xl mx-auto space-y-4">
+                    <label class="block text-sm font-medium text-slate-200">분석할 기업명 또는 티커 (예: SK하이닉스, ASML, TSMC, 팔란티어, 네이버, 노보 노디스크)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="ai-stock-input" placeholder="기업명 입력 (예: SK하이닉스)" class="flex-1 bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        <button onclick="analyzeStockVisibility()" id="btn-analyze-stock" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all flex items-center gap-2 whitespace-nowrap shadow-lg shadow-indigo-600/30">
+                            <span>진단하기</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-400 pt-1">
+                        <span>추천 검색:</span>
+                        <button onclick="setStockInput('SK하이닉스')" class="underline hover:text-indigo-300">SK하이닉스</button>
+                        <button onclick="setStockInput('ASML')" class="underline hover:text-indigo-300">ASML</button>
+                        <button onclick="setStockInput('팔란티어')" class="underline hover:text-indigo-300">팔란티어</button>
+                        <button onclick="setStockInput('일라이 릴리')" class="underline hover:text-indigo-300">일라이 릴리</button>
+                        <button onclick="setStockInput('코스트코')" class="underline hover:text-indigo-300">코스트코</button>
+                    </div>
+                </div>
+
+                <!-- Analysis Output Box -->
+                <div id="ai-stock-result" class="hidden glass-card bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-slate-700/80 space-y-6">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+
+            <!-- Tab 2: Study Discussion Topic Generator -->
+            <div id="ai-panel-discussion-gen" class="hidden space-y-6">
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/60 max-w-3xl mx-auto space-y-4">
+                    <label class="block text-sm font-medium text-slate-200">스터디 모임 주제 또는 분석 대상 업종/기업</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <select id="ai-topic-sector" class="bg-slate-900 border border-slate-600 rounded-xl px-3 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="메모리 반도체 & LTA">메모리 반도체 & LTA 계약</option>
+                            <option value="AI 빅테크 & SaaS 구독 모델">AI 빅테크 & SaaS 구독</option>
+                            <option value="전력 인프라 & 장기 수주잔고">전력 인프라 & 장기 수주</option>
+                            <option value="비만치료제 & 만성질환 약물">비만치료제 & 만성질환 약물</option>
+                            <option value="멤버십 커머스 & 플랫폼">멤버십 커머스 & 플랫폼</option>
+                            <option value="기타 사용자 지정">자유 주제 직접 입력</option>
+                        </select>
+                        <input type="text" id="ai-topic-custom" placeholder="추가 메세지 또는 상세 주제" class="bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm md:col-span-2">
+                    </div>
+                    <button onclick="generateDiscussionTopics()" id="btn-gen-discussion" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/30">
+                        스터디 토론 발제문 및 대립 시나리오 생성
+                    </button>
+                </div>
+
+                <div id="ai-discussion-result" class="hidden glass-card bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-slate-700/80 space-y-6">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+
+            <!-- Tab 3: AI Investment Coach Q&A -->
+            <div id="ai-panel-coach-qa" class="hidden space-y-6">
+                <div class="bg-slate-800/60 p-6 rounded-2xl border border-slate-700/60 max-w-3xl mx-auto space-y-4">
+                    <label class="block text-sm font-medium text-slate-200">이익 지속성 투자 전략 질문하기</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="ai-qa-input" placeholder="예: RIM 수식에서 영구성장률보다 가시성이 왜 더 중요한가요?" class="flex-1 bg-slate-900/90 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        <button onclick="askCoachQA()" id="btn-ask-coach" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all whitespace-nowrap shadow-lg shadow-indigo-600/30">
+                            질문하기
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-400 pt-1">
+                        <span>추천 질문:</span>
+                        <button onclick="setQaInput('메모리 반도체 LTA 계약이 구속력을 상실할 리스크는 없나요?')" class="underline hover:text-indigo-300">LTA 구속력 리스크</button>
+                        <button onclick="setQaInput('이익 성장률이 -40% 급락할 때 노이즈와 훼손을 구분하는 핵심 기준은?')" class="underline hover:text-indigo-300">하락장 구분 기준</button>
+                        <button onclick="setQaInput('영업현금흐름(CFO)과 자본지출(CapEx)의 Golden Cross란 무엇인가요?')" class="underline hover:text-indigo-300">FCF Golden Cross</button>
+                    </div>
+                </div>
+
+                <div id="ai-qa-result" class="hidden glass-card bg-slate-950/80 p-6 md:p-8 rounded-2xl border border-slate-700/80 space-y-4">
+                    <!-- Content injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="action" class="space-y-12 bg-slate-900 text-white rounded-3xl p-10">
+            <h2 class="text-3xl font-bold text-center mb-8">스터디 그룹 액션 플랜</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h4 class="text-xl font-semibold text-slate-300">핵심 토론 주제</h4>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 check-item">
+                            <p class="font-bold mb-1 text-slate-100">1. 메모리 반도체의 체질 변화</p>
+                            <p class="text-sm text-slate-400">LTA와 HBM은 과연 반도체를 빅테크급 가시성 자산으로 만들 것인가? 이번에는 정말 다른가?</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 check-item">
+                            <p class="font-bold mb-1 text-slate-100">2. 보유 종목의 가시성 지표</p>
+                            <p class="text-sm text-slate-400">내가 보유한 핵심 기업이 -40% 하락했을 때, 흔들림 없이 숫자로 증명할 가시성 지표는 무엇인가?</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 check-item">
+                            <p class="font-bold mb-1 text-slate-100">3. 구조적 레버리지 활용</p>
+                            <p class="text-sm text-slate-400">반대매매 위험이 없는 '안전한 자본'을 확보하고 있는가? 하락장에서의 멘탈 체력은 어디서 오는가?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-xl font-semibold text-slate-300">실전 분석 체크리스트</h4>
+                    <div class="space-y-3">
+                        <label class="flex items-center p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-700 bg-slate-800 mr-4">
+                            <span class="text-sm">고객이 한 번 사용하면 지속 재구매/투여하는 구조인가?</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-700 bg-slate-800 mr-4">
+                            <span class="text-sm">3~5년 후의 최소 이익을 계약/통계로 추정 가능한가?</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-700 bg-slate-800 mr-4">
+                            <span class="text-sm">당기순이익보다 영업현금흐름(CFO)이 우량한가?</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-700 bg-slate-800 mr-4">
+                            <span class="text-sm">인플레이션을 가격(P)으로 즉각 전가 가능한 독점력인가?</span>
+                        </label>
+                        <label class="flex items-center p-3 bg-white/5 rounded-lg cursor-pointer hover:bg-white/10">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-700 bg-slate-800 mr-4">
+                            <span class="text-sm">주가 -50% 폭락 시에도 '이익 총액' 증가를 신뢰하는가?</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-slate-400 text-sm italic">
+                "중요한 건 단기 증가율이 아니라, 시간과 함께 쌓여가는 이익의 거대한 총액입니다."
+            </p>
+            <div class="mt-4 text-xs text-slate-300">Study Materials for Long-term Strategic Investment</div>
+        </div>
+    </footer>
+
+    <script>
+        
+        // Tab Switcher for AI Tools
+        function switchAiTab(tabId) {
+            const tabs = ['stock-analyzer', 'discussion-gen', 'coach-qa'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`ai-tab-${t}`);
+                const panel = document.getElementById(`ai-panel-${t}`);
+                if (t === tabId) {
+                    btn.className = "px-5 py-2.5 text-sm font-bold rounded-xl transition-all bg-indigo-600 text-white shadow-lg shadow-indigo-500/30";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "px-5 py-2.5 text-sm font-bold rounded-xl transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700";
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function setStockInput(val) {
+            document.getElementById('ai-stock-input').value = val;
+            analyzeStockVisibility();
+        }
+
+        function setQaInput(val) {
+            document.getElementById('ai-qa-input').value = val;
+            askCoachQA();
+        }
+
+        // Generic Gemini API Call with backoff retry
+        async function callGeminiAPI(payload) {
+            const apiKey = ""; // Canvas runtime handles key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            
+            let retries = 0;
+            const maxRetries = 3;
+            let delay = 1000;
+
+            while (retries <= maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && retries < maxRetries) {
+                            await new Promise(r => setTimeout(r, delay));
+                            delay *= 2;
+                            retries++;
+                            continue;
+                        }
+                        throw new Error(`API 오류 (코드: ${response.status})`);
+                    }
+
+                    return await response.json();
+                } catch (err) {
+                    if (retries >= maxRetries) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                    retries++;
+                }
+            }
+        }
+
+        // Markdown Formatter Helper
+        function formatMarkdownText(text) {
+            if(!text) return '';
+            let formatted = text
+                .replace(/^### (.*$)/gim, '<h3 class="text-xl font-bold text-indigo-300 mt-4 mb-2">$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2 class="text-2xl font-bold text-white mt-5 mb-3 border-b border-slate-700 pb-2">$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1 class="text-3xl font-bold text-white mt-6 mb-4">$1</h1>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-indigo-200 font-bold">$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em class="text-slate-300">$1</em>')
+                .replace(/^\- (.*$)/gim, '<li class="ml-4 list-disc text-slate-300 my-1">$1</li>')
+                .replace(/\n\n/g, '<br/><br/>');
+            return formatted;
+        }
+
+        // Helper to extract grounding sources
+        function renderGroundingSources(groundingMetadata) {
+            if (!groundingMetadata || !groundingMetadata.groundingAttributions) return '';
+            const sources = groundingMetadata.groundingAttributions
+                .map(attr => ({ uri: attr.web?.uri, title: attr.web?.title }))
+                .filter(s => s.uri && s.title);
+
+            if (sources.length === 0) return '';
+
+            let html = `<div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">`;
+            html += `<p class="font-semibold mb-2 text-indigo-300 flex items-center gap-1"><svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg> 근거 및 출처 (Google Search Grounding):</p><ul class="space-y-1">`;
+            sources.slice(0, 5).forEach(s => {
+                html += `<li>• <a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="hover:underline text-indigo-400">${s.title}</a></li>`;
+            });
+            html += `</ul></div>`;
+            return html;
+        }
+
+        async function analyzeStockVisibility() {
+            const input = document.getElementById('ai-stock-input').value.trim();
+            if (!input) {
+                alert('분석할 기업명을 입력해 주세요.');
+                return;
+            }
+
+            const resultDiv = document.getElementById('ai-stock-result');
+            const btn = document.getElementById('btn-analyze-stock');
+            
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-12 space-y-4">
+                    <div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-indigo-200 text-sm font-semibold animate-pulse">${input}의 이익 지속성 및 가시성 지표를 리서치하는 중...</p>
+                    <p class="text-xs text-slate-400">구글 실시간 검색 Grounding 및 비즈니스 모델 해자 진단 진행 중</p>
+                </div>
+            `;
+            btn.disabled = true;
+
+            const systemPrompt = `당신은 '이익의 지속성과 가시성'을 최우선으로 검증하는 세계 최고 수준의 가치투자가이자 수석 리서치 애널리스트입니다. 
+단기 성장률 둔화에 흔들리지 않고, 기업의 비즈니스 구조(구독 ARR, 장기계약 LTA, 장기투여 만성질환약, 높은 전환비용 등)에서 창출되는 5~10년 이익 지속성을 검증합니다.
+
+사용자가 입력한 기업에 대해 다음 구조로 상세하고 정확하게 분석하세요:
+1. **[이익 지속성 & 가시성 종합 평가]**: 가시성 등급 (A+, A, B, C, D) 및 이익 지속성 점수 (100점 만점)와 핵심 이유 한 줄 요약.
+2. **[핵심 가시성 지표 (Key Visibility Metrics)]**: 수주잔고, ARR, NRR, 고객 재구매율/처방유지율, LTA 계약비중 등 이 기업의 미래 이익을 숫자로 입증하는 가시성 지표 분석.
+3. **[경제적 해자 & 판가 전가력 (Moat & Pricing Power)]**: 인플레이션이나 원가 상승 시 가격을 고객에게 전가할 수 있는지, 대체 불가능한 구조인지 분석.
+4. **[주가 -40% 급락 시 체크포인트]**: 매크로 노이즈로 주가가 폭락했을 때, 기업 본질 훼손 여부를 가려낼 핵심 KPI 3가지.
+5. **['이번에는 다르다' 체질 변화 판별]**: 단순 시클리컬(경기순환) 기업인지, 구조적 가시성 기업으로 체질이 바뀐 것인지 최종 판정.
+
+답변은 가독성 높게 한국어로 작성하세요.`;
+
+            const userQuery = `기업명: ${input}. 최신 재무 데이터와 비즈니스 모델을 구글 검색하여 이 기업의 이익 지속성과 가시성을 진단해 주세요.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const responseData = await callGeminiAPI(payload);
+                const candidate = responseData.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    const sourcesHtml = renderGroundingSources(candidate.groundingMetadata);
+                    resultDiv.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                                <h3 class="text-xl font-bold text-indigo-300 flex items-center gap-2">
+                                    <span>📊</span> ${input} 이익 가시성 리포트
+                                </h3>
+                                <span class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full font-mono">Gemini Grounded Analysis</span>
+                            </div>
+                            <div class="text-sm leading-relaxed space-y-2 text-slate-200">
+                                ${formatMarkdownText(text)}
+                            </div>
+                            ${sourcesHtml}
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<p class="text-red-400 text-sm">분석 결과를 가져오지 못했습니다. 다시 시도해 주세요.</p>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<p class="text-red-400 text-sm">오류가 발생했습니다: ${err.message}</p>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function generateDiscussionTopics() {
+            const sector = document.getElementById('ai-topic-sector').value;
+            const custom = document.getElementById('ai-topic-custom').value.trim();
+
+            const resultDiv = document.getElementById('ai-discussion-result');
+            const btn = document.getElementById('btn-gen-discussion');
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-10 space-y-3">
+                    <div class="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-indigo-200 text-sm font-semibold animate-pulse">주제에 맞는 스터디 토론 발제문과 강세/약세 논제를 작성 중...</p>
+                </div>
+            `;
+            btn.disabled = true;
+
+            const systemPrompt = `당신은 주식 스터디 그룹의 수석 모더레이터입니다.
+스터디 참가자들이 '단기 성장률 함정'에서 벗어나 '이익 지속성 및 가시성' 관점에서 깊이 있는 토론을 할 수 있도록 수준 높은 발제문을 작성하세요.
+
+출력 형식:
+1. **[금주 스터디 핵심 토론 주제 3가지]** (각 주제별 핵심 질문과 깊이 있는 배경설명)
+2. **[Bull vs Bear 대립 토론 구도]** 
+   - 강세론(Bull): 이익 지속성과 체질 변화를 입증하는 논리
+   - 약세론(Bear): 피크아웃 공포 및 매크로 노이즈/리스크 논리
+3. **[실전 보유 종목 검증 체크리스트 4선]** (숫자로 확인할 지표 포함)
+
+한국어로 정교하고 가독성 높게 작성해 주세요.`;
+
+            const userQuery = `스터디 업종/주제: ${sector}. 추가 고려사항: ${custom || '없음'}. 위 주제에 대한 이익 지속성 관점의 스터디 발제문을 생성해 주세요.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const responseData = await callGeminiAPI(payload);
+                const candidate = responseData.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    resultDiv.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                                <h3 class="text-xl font-bold text-indigo-300">📝 '${sector}' 스터디 발제 리포트</h3>
+                                <button onclick="navigator.clipboard.writeText(\`${text.replace(/`/g, '\\`')}\`); alert('발제문이 클립보드에 복사되었습니다.');" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 px-3 py-1.5 rounded-lg transition-all">
+                                    📋 발제문 복사하기
+                                </button>
+                            </div>
+                            <div class="text-sm leading-relaxed text-slate-200">
+                                ${formatMarkdownText(text)}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<p class="text-red-400 text-sm">발제문 생성에 실패했습니다.</p>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<p class="text-red-400 text-sm">오류 발생: ${err.message}</p>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function askCoachQA() {
+            const input = document.getElementById('ai-qa-input').value.trim();
+            if (!input) {
+                alert('질문을 입력해 주세요.');
+                return;
+            }
+
+            const resultDiv = document.getElementById('ai-qa-result');
+            const btn = document.getElementById('btn-ask-coach');
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = `
+                <div class="flex items-center gap-3 p-4">
+                    <div class="w-5 h-5 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-sm text-indigo-200 animate-pulse">이익 지속성 투자 철학을 바탕으로 답변을 작성 중입니다...</span>
+                </div>
+            `;
+            btn.disabled = true;
+
+            const systemPrompt = `당신은 '이익의 지속성과 가시성'을 가장 중시하는 투자 코치입니다.
+투자자의 질문에 대해 단기 성장률이나 매크로 타이밍에 휘둘리지 않고, DCF/RIM의 본질, 영업현금흐름(CFO), CapEx 피크아웃, 이익 총액의 수식적 원리, 비즈니스 해자 관점에서 명쾌하고 통찰력 있게 답변하세요. 친절하고 격려하는 어조의 한국어로 답변하세요.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: input }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const responseData = await callGeminiAPI(payload);
+                const candidate = responseData.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    resultDiv.innerHTML = `
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2 text-indigo-300 font-bold text-sm">
+                                <span>💬 질문:</span>
+                                <span>"${input}"</span>
+                            </div>
+                            <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-700/80 text-sm text-slate-200 leading-relaxed">
+                                ${formatMarkdownText(text)}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<p class="text-red-400 text-sm">답변을 생성하지 못했습니다.</p>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<p class="text-red-400 text-sm">오류 발생: ${err.message}</p>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        const sectors = {
+            tech: {
+                title: "마이크로소프트 (MSFT)",
+                desc: "구독 기반 ARR 체계와 클라우드 수주잔고를 통해 5년 이상의 매출을 이미 법적 계약으로 확정 지었습니다.",
+                metric: "Backlog $6,780억 / NRR 110%+",
+                moat: "높은 전환 비용과 AI 생태계 락인 효과",
+                opm: "40%+",
+                color: "slate"
+            },
+            infra: {
+                title: "현대일렉트릭 / Eaton",
+                desc: "글로벌 전력망 교체 및 AI 데이터센터 수요로 인해 3~5년 치의 확정된 수주 잔고를 확보한 '긴 호흡'의 산업입니다.",
+                metric: "3~5년 치 확정 수주 잔고",
+                moat: "설계-인도까지 수년 소요되는 높은 진입장벽",
+                opm: "15~20%+",
+                color: "amber"
+            },
+            bio: {
+                title: "일라이 릴리 / 노보 노디스크",
+                desc: "GLP-1 비만치료제는 중단 시 요요 현상으로 인해 '구독'과 같은 장기 지속 투여가 필수적인 만성질환 모델입니다.",
+                metric: "환자 처방 유지율 및 누적 처방 건수",
+                moat: "강력한 특허 해자와 대규모 생산 CapEx 장벽",
+                opm: "35~40%+",
+                color: "emerald"
+            },
+            retail: {
+                title: "코스트코 (COST)",
+                desc: "영업이익의 65% 이상이 90%가 넘는 재신청률을 기록하는 멤버십 연회비에서 나옵니다. 불황에도 이익이 꺾이지 않습니다.",
+                metric: "멤버십 재신청률 92.3% / 1.45억 명",
+                moat: "규모의 경제를 소비자에게 환원하는 플라이휠",
+                opm: "3.5~4.0% (순이익 가시성 최상)",
+                color: "blue"
+            }
+        };
+
+        function showSector(id) {
+            const data = sectors[id];
+            const content = document.getElementById('sector-content');
+            
+            // Update tabs
+            ['tech', 'infra', 'bio', 'retail'].forEach(s => {
+                const btn = document.getElementById(`btn-${s}`);
+                if(s === id) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <div class="inline-block px-3 py-1 bg-${data.color}-100 text-${data.color}-700 text-xs font-bold rounded-md uppercase tracking-wider">${id} focus</div>
+                    <h3 class="text-3xl font-bold text-slate-800">${data.title}</h3>
+                    <p class="text-slate-600 leading-relaxed">${data.desc}</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                            <span class="text-sm font-medium text-slate-500">핵심 가시성 지표</span>
+                            <span class="text-sm font-bold text-slate-900">${data.metric}</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm">
+                            <span class="text-sm font-medium text-slate-500">평균 영업이익률(OPM)</span>
+                            <span class="text-sm font-bold text-slate-900">${data.opm}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200 flex flex-col justify-center">
+                    <h4 class="font-bold text-slate-700 mb-4">5~10년 지속성 근거 (Moat)</h4>
+                    <p class="text-slate-600 text-sm leading-loose">${data.moat}</p>
+                    <div class="mt-8 pt-6 border-t border-slate-200">
+                        <div class="flex items-center text-xs font-semibold text-slate-400">
+                            <span class="mr-2">Visibility Rank</span>
+                            <div class="flex space-x-1">
+                                <div class="w-3 h-3 rounded-full bg-${data.color}-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-${data.color}-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-${data.color}-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-${data.color}-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-${data.color}-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize Charts
+        window.onload = () => {
+            showSector('tech');
+
+            // Apple Growth Illusion Chart
+            const ctxApple = document.getElementById('appleChart').getContext('2d');
+            new Chart(ctxApple, {
+                type: 'line',
+                data: {
+                    labels: ['2010', '2012', '2013', '2015', '2017', '2019', '2021', '2023', '2024'],
+                    datasets: [
+                        {
+                            label: '이익 증가율 (%)',
+                            data: [85, 75, -11, 35, 10, 8, 25, 5, 7],
+                            borderColor: '#94a3b8',
+                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                            borderDash: [5, 5],
+                            yAxisID: 'y1',
+                            tension: 0.4
+                        },
+                        {
+                            label: '주가 추이 (Relative)',
+                            data: [5, 12, 7, 25, 38, 55, 120, 180, 210],
+                            borderColor: '#334155',
+                            backgroundColor: 'rgba(51, 65, 85, 0.1)',
+                            fill: true,
+                            yAxisID: 'y',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { backgroundColor: '#1e293b' }
+                    },
+                    scales: {
+                        y: { type: 'linear', display: true, position: 'left', grid: { display: false }, title: { display: true, text: '주가 수준' } },
+                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '증가율 (%)' } }
+                    }
+                }
+            });
+
+            // FCF Turnaround Model
+            const ctxFcf = document.getElementById('fcfChart').getContext('2d');
+            new Chart(ctxFcf, {
+                type: 'line',
+                data: {
+                    labels: ['투자기 1', '투자기 2', '투자기 3', '교차점(턴)', '회수기 1', '회수기 2'],
+                    datasets: [
+                        {
+                            label: '영업현금흐름 (CFO)',
+                            data: [20, 35, 50, 75, 100, 130],
+                            borderColor: '#10b981',
+                            tension: 0.3
+                        },
+                        {
+                            label: '자본지출 (CapEx)',
+                            data: [100, 110, 95, 70, 50, 45],
+                            borderColor: '#ef4444',
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+                    },
+                    scales: {
+                        y: { display: false }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
